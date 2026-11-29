@@ -76,10 +76,21 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+/**
+ * The admin "Search engines" field accepts Google's whole
+ * <meta name="google-site-verification" content="…"> tag or just the code.
+ */
+function googleVerificationMeta(pages: unknown): { name: string; content: string }[] {
+  const raw = ((pages as Record<string, Record<string, string>> | undefined)?.site?.googleVerification ?? "").trim();
+  const code = (raw.match(/content=["']([^"']+)["']/)?.[1] ?? raw).trim();
+  return /^[\w-]{10,100}$/.test(code) ? [{ name: "google-site-verification", content: code }] : [];
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
+      ...googleVerificationMeta(loaderData),
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Fazal Ali, Writer, Scholar, Omeros AI" },
       {

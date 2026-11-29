@@ -52,6 +52,7 @@ export const PAGE_SCHEMAS: PageSchema[] = [
       t("creditPrefix", "Credit text", "Designed & developed by", "Footer"),
       t("creditName", "Credit name", "HyperRevamp", "Footer"),
       url("creditUrl", "Credit link", "https://hyperrevamp.com", "Footer"),
+      t("googleVerification", "Google Search Console verification (paste the HTML tag or just its code)", "", "Search engines"),
       img("splashLogo", "Splash logo (shown on first visit)", "Opening splash"),
       t("splashEnabled", "Show splash screen (yes / no)", "yes", "Opening splash"),
       t("splashSeconds", "Splash duration in seconds", "1.6", "Opening splash"),
