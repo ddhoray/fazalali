@@ -12,6 +12,7 @@ import afterTheFutureAsset from "@/assets/after-the-future-cover.jpg.asset.json"
 import secureDevelopmentAsset from "@/assets/secure-development-cover.jpg.asset.json";
 import abbreviatedDevelopmentAsset from "@/assets/abbreviated-development-cover.jpg.asset.json";
 import { assetUrl } from "@/lib/asset-url";
+import pdfAsset from "@/assets/EducationforLiberty.pdf.asset.json";
 
 const bookCover = assetUrl(bookCoverAsset);
 const afterTheFutureCover = assetUrl(afterTheFutureAsset);
@@ -39,15 +40,29 @@ export const Route = createFileRoute("/books")({
     ],
     links: [{ rel: "canonical", href: "https://omeros.hyperrevamp.com/books" }],
   })),
+  // The open note lives in the URL so Back from a linked essay reopens it.
+  validateSearch: (search: Record<string, unknown>): { book?: number } => {
+    const n = Number(search.book);
+    return Number.isInteger(n) && n >= 0 && n < 20 ? { book: n } : {};
+  },
   component: BooksPage,
 });
 
-const PDF_URL = "https://fazalali.com/wp-content/uploads/2026/02/EducationforLiberty.pdf";
+const PDF_URL = assetUrl(pdfAsset);
 const AMAZON_URL =
   "https://www.amazon.com/Education-Liberty-future-open-suggestions-ebook/dp/B072KJSQ6P/";
 
 const cardLink =
   "text-inherit underline decoration-accent underline-offset-4 transition-colors hover:text-accent";
+
+/** Opens the essay in the same tab, so Back returns to this page with the note still open. */
+function NoteLink({ slug, children }: { slug: string; children: ReactNode }) {
+  return (
+    <Link to="/writing/$slug" params={{ slug }} className={cardLink}>
+      {children}
+    </Link>
+  );
+}
 
 const forthcoming: {
   title: string;
@@ -61,14 +76,9 @@ const forthcoming: {
     note: (
       <>
         Where are we? The future is here, it is just not sprinkled equally. So what happens{" "}
-        <a
-          href="https://fazalali.com/2024/05/04/after-the-future/"
-          target="_blank"
-          rel="noreferrer"
-          className={cardLink}
-        >
+        <NoteLink slug="after-the-future">
           after the future
-        </a>
+        </NoteLink>
         ? We cannot relinquish our reasoned agency and hope to live freely in a future that will
         never be our own. A future that belongs to someone else is not freedom, and the struggle to
         secure equal rights can only find a remedy from behind a Rawlsian Veil of Ignorance.
@@ -83,32 +93,17 @@ const forthcoming: {
     note: (
       <>
         The constellation of values, technologies, and practices that lessen vulnerabilities, a{" "}
-        <a
-          href="https://fazalali.com/2023/03/19/sensitivity-to-vulnerability/"
-          target="_blank"
-          rel="noreferrer"
-          className={cardLink}
-        >
+        <NoteLink slug="sensitivity-to-vulnerability">
           sensitivity to vulnerability
-        </a>{" "}
+        </NoteLink>{" "}
         balanced against resilience. An{" "}
-        <a
-          href="https://fazalali.com/2026/05/16/ai-as-an-always-on-intelligent-security-fabric/"
-          target="_blank"
-          rel="noreferrer"
-          className={cardLink}
-        >
+        <NoteLink slug="ai-as-an-always-on-intelligent-security-fabric">
           always-on intelligent security fabric
-        </a>{" "}
+        </NoteLink>{" "}
         for a net-zero future, alert to{" "}
-        <a
-          href="https://fazalali.com/2026/04/12/the-100-model-war-and-shadow-ai/"
-          target="_blank"
-          rel="noreferrer"
-          className={cardLink}
-        >
+        <NoteLink slug="the-100-model-war-and-shadow-ai">
           the model wars and shadow AI
-        </a>
+        </NoteLink>
         . A skills-and-capabilities approach to development that holds.
       </>
     ),
@@ -123,14 +118,9 @@ const forthcoming: {
         The dangerous gap that opens when the speed of code outpaces the state's ability to write
         primary law: legislative lag, amplified risk, a state unable to protect its citizens. The
         remedy is{" "}
-        <a
-          href="https://fazalali.com/2023/05/27/unusual-thinking-and-abbreviated-development/"
-          target="_blank"
-          rel="noreferrer"
-          className={cardLink}
-        >
+        <NoteLink slug="unusual-thinking-and-abbreviated-development">
           unusual thinking
-        </a>
+        </NoteLink>
         , open-source legal frameworks, and continuously updated regulation.
       </>
     ),
@@ -147,7 +137,10 @@ function BooksPage() {
   const forthcomingHeading = useCmsText("books", "forthcomingHeading");
   const forthcomingIntro = useCmsText("books", "forthcomingIntro");
   const [active, setActive] = useState<number | null>(null);
-  const [open, setOpen] = useState<number | null>(null);
+  const navigate = Route.useNavigate();
+  const { book } = Route.useSearch();
+  const setOpen = (i: number | null) =>
+    navigate({ search: i === null ? {} : { book: i }, replace: true, resetScroll: false });
   const cmsBooks = useCmsEntries("books").map((e) => ({
     title: e.title,
     note: (
@@ -166,6 +159,7 @@ function BooksPage() {
     imageAlt: e.title,
   }));
   const books = cmsBooks.length ? cmsBooks : forthcoming;
+  const open = book !== undefined && book < books.length ? book : null;
   return (
     <div>
       <PageHero

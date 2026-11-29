@@ -68,7 +68,11 @@ export function InlineLinks({ text, linkClass = "underline underline-offset-4" }
   const out: ReactNode[] = [];
   for (let i = 0; i < parts.length; i += 3) {
     if (parts[i]) out.push(<Fragment key={i}><Rich text={parts[i]} /></Fragment>);
-    if (parts[i + 1]) out.push(<a key={i + "l"} href={parts[i + 2]} target="_blank" rel="noreferrer" className={linkClass}>{parts[i + 1]}</a>);
+    if (parts[i + 1]) {
+      // Site-internal links stay in the same tab so the browser Back button returns here.
+      const internal = parts[i + 2].startsWith("/");
+      out.push(<a key={i + "l"} href={parts[i + 2]} {...(internal ? {} : { target: "_blank", rel: "noreferrer" })} className={linkClass}>{parts[i + 1]}</a>);
+    }
   }
   return out;
 }

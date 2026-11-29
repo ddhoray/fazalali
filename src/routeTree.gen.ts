@@ -31,11 +31,13 @@ import { Route as AdminPagesRouteImport } from './routes/admin.pages'
 import { Route as AdminProfileRouteImport } from './routes/admin.profile'
 import { Route as AdminStaffRouteImport } from './routes/admin.staff'
 import { Route as AdminSubscribersRouteImport } from './routes/admin.subscribers'
+import { Route as WpContentSplatRouteImport } from './routes/wp-content.$'
 import { Route as WritingIndexRouteImport } from './routes/writing.index'
 import { Route as WritingSlugRouteImport } from './routes/writing.$slug'
 import { Route as AdminArticlesIndexRouteImport } from './routes/admin.articles.index'
 import { Route as AdminArticlesIdRouteImport } from './routes/admin.articles.$id'
 import { Route as AdminCollectionsCollectionRouteImport } from './routes/admin.collections.$collection'
+import { Route as YearMonthDaySlugRouteImport } from './routes/$year.$month.$day.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -147,6 +149,11 @@ const AdminSubscribersRoute = AdminSubscribersRouteImport.update({
   path: '/subscribers',
   getParentRoute: () => AdminRoute,
 } as any)
+const WpContentSplatRoute = WpContentSplatRouteImport.update({
+  id: '/wp-content/$',
+  path: '/wp-content/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WritingIndexRoute = WritingIndexRouteImport.update({
   id: '/writing/',
   path: '/writing/',
@@ -173,6 +180,11 @@ const AdminCollectionsCollectionRoute =
     path: '/collections/$collection',
     getParentRoute: () => AdminRoute,
   } as any)
+const YearMonthDaySlugRoute = YearMonthDaySlugRouteImport.update({
+  id: '/$year/$month/$day/$slug',
+  path: '/$year/$month/$day/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -196,12 +208,14 @@ export interface FileRoutesByFullPath {
   '/admin/profile': typeof AdminProfileRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/subscribers': typeof AdminSubscribersRoute
+  '/wp-content/$': typeof WpContentSplatRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/writing/': typeof WritingIndexRoute
   '/admin/articles/$id': typeof AdminArticlesIdRoute
   '/admin/collections/$collection': typeof AdminCollectionsCollectionRoute
   '/admin/articles/': typeof AdminArticlesIndexRoute
+  '/$year/$month/$day/$slug': typeof YearMonthDaySlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -224,12 +238,14 @@ export interface FileRoutesByTo {
   '/admin/profile': typeof AdminProfileRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/subscribers': typeof AdminSubscribersRoute
+  '/wp-content/$': typeof WpContentSplatRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/admin': typeof AdminIndexRoute
   '/writing': typeof WritingIndexRoute
   '/admin/articles/$id': typeof AdminArticlesIdRoute
   '/admin/collections/$collection': typeof AdminCollectionsCollectionRoute
   '/admin/articles': typeof AdminArticlesIndexRoute
+  '/$year/$month/$day/$slug': typeof YearMonthDaySlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -254,12 +270,14 @@ export interface FileRoutesById {
   '/admin/profile': typeof AdminProfileRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/subscribers': typeof AdminSubscribersRoute
+  '/wp-content/$': typeof WpContentSplatRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/writing/': typeof WritingIndexRoute
   '/admin/articles/$id': typeof AdminArticlesIdRoute
   '/admin/collections/$collection': typeof AdminCollectionsCollectionRoute
   '/admin/articles/': typeof AdminArticlesIndexRoute
+  '/$year/$month/$day/$slug': typeof YearMonthDaySlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -285,12 +303,14 @@ export interface FileRouteTypes {
     | '/admin/profile'
     | '/admin/staff'
     | '/admin/subscribers'
+    | '/wp-content/$'
     | '/writing/$slug'
     | '/admin/'
     | '/writing/'
     | '/admin/articles/$id'
     | '/admin/collections/$collection'
     | '/admin/articles/'
+    | '/$year/$month/$day/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -313,12 +333,14 @@ export interface FileRouteTypes {
     | '/admin/profile'
     | '/admin/staff'
     | '/admin/subscribers'
+    | '/wp-content/$'
     | '/writing/$slug'
     | '/admin'
     | '/writing'
     | '/admin/articles/$id'
     | '/admin/collections/$collection'
     | '/admin/articles'
+    | '/$year/$month/$day/$slug'
   id:
     | '__root__'
     | '/'
@@ -342,12 +364,14 @@ export interface FileRouteTypes {
     | '/admin/profile'
     | '/admin/staff'
     | '/admin/subscribers'
+    | '/wp-content/$'
     | '/writing/$slug'
     | '/admin/'
     | '/writing/'
     | '/admin/articles/$id'
     | '/admin/collections/$collection'
     | '/admin/articles/'
+    | '/$year/$month/$day/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -364,8 +388,10 @@ export interface RootRouteChildren {
   PalimpsestRoute: typeof PalimpsestRoute
   PodcastRoute: typeof PodcastRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WpContentSplatRoute: typeof WpContentSplatRoute
   WritingSlugRoute: typeof WritingSlugRoute
   WritingIndexRoute: typeof WritingIndexRoute
+  YearMonthDaySlugRoute: typeof YearMonthDaySlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -524,6 +550,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSubscribersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/wp-content/$': {
+      id: '/wp-content/$'
+      path: '/wp-content/$'
+      fullPath: '/wp-content/$'
+      preLoaderRoute: typeof WpContentSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/writing/': {
       id: '/writing/'
       path: '/writing'
@@ -558,6 +591,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/collections/$collection'
       preLoaderRoute: typeof AdminCollectionsCollectionRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/$year/$month/$day/$slug': {
+      id: '/$year/$month/$day/$slug'
+      path: '/$year/$month/$day/$slug'
+      fullPath: '/$year/$month/$day/$slug'
+      preLoaderRoute: typeof YearMonthDaySlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -608,8 +648,10 @@ const rootRouteChildren: RootRouteChildren = {
   PalimpsestRoute: PalimpsestRoute,
   PodcastRoute: PodcastRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WpContentSplatRoute: WpContentSplatRoute,
   WritingSlugRoute: WritingSlugRoute,
   WritingIndexRoute: WritingIndexRoute,
+  YearMonthDaySlugRoute: YearMonthDaySlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

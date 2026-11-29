@@ -7,6 +7,7 @@ import { Flipbook } from "@/components/site/Flipbook";
 import { ArrowUpRight, Download, ShoppingCart } from "lucide-react";
 import bookCoverAsset from "@/assets/book-education-for-liberty-cover.png.asset.json";
 import { assetUrl } from "@/lib/asset-url";
+import pdfAsset from "@/assets/EducationforLiberty.pdf.asset.json";
 import { useCmsEntries } from "@/components/site/CmsExtras";
 import { builtinChapters } from "@/content/education";
 const heroBook = assetUrl(bookCoverAsset);
@@ -68,7 +69,7 @@ export const Route = createFileRoute("/education-for-liberty")({
   component: BookPage,
 });
 
-const PDF_URL = "https://fazalali.com/wp-content/uploads/2026/02/EducationforLiberty.pdf";
+const PDF_URL = assetUrl(pdfAsset);
 const AMAZON_URL =
   "https://www.amazon.com/Education-Liberty-future-open-suggestions-ebook/dp/B072KJSQ6P/";
 

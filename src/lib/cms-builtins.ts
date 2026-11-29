@@ -31,19 +31,19 @@ export const BUILTINS: Partial<Record<string, () => BuiltinItem[]>> = {
       title: "After the Future",
       subtitle: "Forthcoming · Essays on AI",
       image_url: assetUrl(afterTheFuture),
-      body: "Where are we? The future is here, it is just not sprinkled equally. So what happens [after the future](https://fazalali.com/2024/05/04/after-the-future/)? We cannot relinquish our reasoned agency and hope to live freely in a future that will never be our own. A future that belongs to someone else is not freedom, and the struggle to secure equal rights can only find a remedy from behind a Rawlsian Veil of Ignorance.",
+      body: "Where are we? The future is here, it is just not sprinkled equally. So what happens [after the future](/writing/after-the-future)? We cannot relinquish our reasoned agency and hope to live freely in a future that will never be our own. A future that belongs to someone else is not freedom, and the struggle to secure equal rights can only find a remedy from behind a Rawlsian Veil of Ignorance.",
     },
     {
       title: "Secure Development",
       subtitle: "Forthcoming · A construct",
       image_url: assetUrl(secureDev),
-      body: "The constellation of values, technologies, and practices that lessen vulnerabilities, a [sensitivity to vulnerability](https://fazalali.com/2023/03/19/sensitivity-to-vulnerability/) balanced against resilience. An [always-on intelligent security fabric](https://fazalali.com/2026/05/16/ai-as-an-always-on-intelligent-security-fabric/) for a net-zero future, alert to [the model wars and shadow AI](https://fazalali.com/2026/04/12/the-100-model-war-and-shadow-ai/). A skills-and-capabilities approach to development that holds.",
+      body: "The constellation of values, technologies, and practices that lessen vulnerabilities, a [sensitivity to vulnerability](/writing/sensitivity-to-vulnerability) balanced against resilience. An [always-on intelligent security fabric](/writing/ai-as-an-always-on-intelligent-security-fabric) for a net-zero future, alert to [the model wars and shadow AI](/writing/the-100-model-war-and-shadow-ai). A skills-and-capabilities approach to development that holds.",
     },
     {
       title: "Abbreviated Development",
       subtitle: "In preparation · A construct",
       image_url: assetUrl(abbrevDev),
-      body: "The dangerous gap that opens when the speed of code outpaces the state's ability to write primary law: legislative lag, amplified risk, a state unable to protect its citizens. The remedy is [unusual thinking](https://fazalali.com/2023/05/27/unusual-thinking-and-abbreviated-development/), open-source legal frameworks, and continuously updated regulation.",
+      body: "The dangerous gap that opens when the speed of code outpaces the state's ability to write primary law: legislative lag, amplified risk, a state unable to protect its citizens. The remedy is [unusual thinking](/writing/unusual-thinking-and-abbreviated-development), open-source legal frameworks, and continuously updated regulation.",
     },
   ],
   palimpsest: () =>
