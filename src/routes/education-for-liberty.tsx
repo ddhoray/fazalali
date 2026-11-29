@@ -31,11 +31,11 @@ export const Route = createFileRoute("/education-for-liberty")({
       { property: "og:type", content: "book" },
       {
         property: "og:url",
-        content: "https://omeros.hyperrevamp.com/education-for-liberty",
+        content: "https://www.fazalali.com/education-for-liberty",
       },
     ],
     links: [
-      { rel: "canonical", href: "https://omeros.hyperrevamp.com/education-for-liberty" },
+      { rel: "canonical", href: "https://www.fazalali.com/education-for-liberty" },
     ],
     scripts: [
       {
@@ -47,11 +47,11 @@ export const Route = createFileRoute("/education-for-liberty")({
           author: {
             "@type": "Person",
             name: "Fazal Ibrahim Ali",
-            url: "https://omeros.hyperrevamp.com/about",
+            url: "https://www.fazalali.com/about",
           },
           inLanguage: "en",
           bookFormat: "https://schema.org/EBook",
-          url: "https://omeros.hyperrevamp.com/education-for-liberty",
+          url: "https://www.fazalali.com/education-for-liberty",
           workExample: {
             "@type": "Book",
             isbn: "",

@@ -249,7 +249,7 @@ function EditorPage() {
             <Panel className="space-y-4 p-5">
               <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Search & sharing</p>
               <div className="border border-border bg-background p-3">
-                <p className="truncate text-xs text-success">omeros.hyperrevamp.com › writing › {d.slug || "…"}</p>
+                <p className="truncate text-xs text-success">fazalali.com › writing › {d.slug || "…"}</p>
                 <p className="mt-1 line-clamp-1 text-[15px] text-omeros">{seoTitle}</p>
                 <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{seoDesc}</p>
               </div>

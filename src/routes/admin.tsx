@@ -214,7 +214,7 @@ function AdminLayout() {
           <Button variant="ghost" size="icon" className="min-h-11 min-w-11 rounded-none lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </Button>
-          <p className="hidden text-xs uppercase tracking-[0.22em] text-muted-foreground sm:block">omeros.hyperrevamp.com</p>
+          <p className="hidden text-xs uppercase tracking-[0.22em] text-muted-foreground sm:block">fazalali.com</p>
           <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
             <Link to="/admin/articles/$id" params={{ id: "new" }} aria-label="New entry" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 bg-omeros p-2 text-xs uppercase tracking-[0.16em] text-background sm:min-h-0 sm:min-w-0 sm:px-3 sm:py-2">
               <FileText className="size-4" /> <span className="hidden sm:inline">New entry</span>

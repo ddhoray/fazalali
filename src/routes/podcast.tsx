@@ -23,9 +23,9 @@ export const Route = createFileRoute("/podcast")({
         property: "og:description",
         content: "A monograph by Fazal Ali, read aloud. Listen to the Preface and Prolegomenon.",
       },
-      { property: "og:url", content: "https://omeros.hyperrevamp.com/podcast" },
+      { property: "og:url", content: "https://www.fazalali.com/podcast" },
     ],
-    links: [{ rel: "canonical", href: "https://omeros.hyperrevamp.com/podcast" }],
+    links: [{ rel: "canonical", href: "https://www.fazalali.com/podcast" }],
   })),
   component: PodcastPage,
 });

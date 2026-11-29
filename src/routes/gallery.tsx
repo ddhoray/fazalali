@@ -39,11 +39,11 @@ export const Route = createFileRoute("/gallery")({
         property: "og:description",
         content: "Paintings and visual field notes from Trinidad and elsewhere.",
       },
-      { property: "og:url", content: "https://omeros.hyperrevamp.com/gallery" },
+      { property: "og:url", content: "https://www.fazalali.com/gallery" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://omeros.hyperrevamp.com/gallery" }],
+    links: [{ rel: "canonical", href: "https://www.fazalali.com/gallery" }],
   })),
   component: GalleryPage,
 });

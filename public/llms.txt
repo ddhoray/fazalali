@@ -46,4 +46,4 @@ Omeros AI is his initiative to (1) spark open debate about AI in the West Indies
 ## Optional
 
 - [Sitemap](/sitemap.xml): Full machine-readable index of pages.
-- [Source archive](https://fazalali.com): Original essay archive.
+- [Journal](/writing): Full essay archive.

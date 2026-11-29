@@ -39,7 +39,7 @@ export const Route = createFileRoute("/writing/$slug")({
             { property: "og:image", content: loaderData.article.image },
             {
               property: "og:url",
-              content: `https://omeros.hyperrevamp.com/writing/${params.slug}`,
+              content: `https://www.fazalali.com/writing/${params.slug}`,
             },
             { name: "twitter:image", content: loaderData.article.image },
             { name: "twitter:card", content: "summary_large_image" },
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/writing/$slug")({
           links: [
             {
               rel: "canonical",
-              href: `https://omeros.hyperrevamp.com/writing/${params.slug}`,
+              href: `https://www.fazalali.com/writing/${params.slug}`,
             },
           ],
           scripts: [
@@ -77,13 +77,13 @@ export const Route = createFileRoute("/writing/$slug")({
                     author: {
                       "@type": "Person",
                       name: "Fazal Ibrahim Ali",
-                      url: "https://omeros.hyperrevamp.com/about",
+                      url: "https://www.fazalali.com/about",
                     },
                     publisher: {
                       "@type": "Person",
                       name: "Fazal Ibrahim Ali",
                     },
-                    mainEntityOfPage: `https://omeros.hyperrevamp.com/writing/${params.slug}`,
+                    mainEntityOfPage: `https://www.fazalali.com/writing/${params.slug}`,
                   },
                   {
                     "@type": "BreadcrumbList",
@@ -92,19 +92,19 @@ export const Route = createFileRoute("/writing/$slug")({
                         "@type": "ListItem",
                         position: 1,
                         name: "Home",
-                        item: "https://omeros.hyperrevamp.com/",
+                        item: "https://www.fazalali.com/",
                       },
                       {
                         "@type": "ListItem",
                         position: 2,
                         name: "Journal",
-                        item: "https://omeros.hyperrevamp.com/writing",
+                        item: "https://www.fazalali.com/writing",
                       },
                       {
                         "@type": "ListItem",
                         position: 3,
                         name: loaderData.article.title,
-                        item: `https://omeros.hyperrevamp.com/writing/${params.slug}`,
+                        item: `https://www.fazalali.com/writing/${params.slug}`,
                       },
                     ],
                   },

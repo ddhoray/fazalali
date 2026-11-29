@@ -131,15 +131,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@graph": [
             {
               "@type": "Person",
-              "@id": "https://omeros.hyperrevamp.com/#person",
+              "@id": "https://www.fazalali.com/#person",
               name: "Fazal Ibrahim Ali",
               alternateName: "Dr. Fazal Ali",
               jobTitle: "Writer, Scholar, Founder of Omeros AI",
               nationality: "Trinidadian",
               birthPlace: "Trinidad and Tobago",
               alumniOf: { "@type": "CollegeOrUniversity", name: "University of Cambridge" },
-              url: "https://omeros.hyperrevamp.com",
-              sameAs: ["https://fazalali.com"],
+              url: "https://www.fazalali.com",
+              sameAs: ["https://www.instagram.com/thefazalali/"],
               knowsAbout: [
                 "Critical theory in artificial intelligence",
                 "Caribbean philosophy",
@@ -149,11 +149,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             },
             {
               "@type": "WebSite",
-              "@id": "https://omeros.hyperrevamp.com/#website",
-              url: "https://omeros.hyperrevamp.com",
+              "@id": "https://www.fazalali.com/#website",
+              url: "https://www.fazalali.com",
               name: "Fazal Ali",
               description: "Writer, scholar, and founder of Omeros AI.",
-              publisher: { "@id": "https://omeros.hyperrevamp.com/#person" },
+              publisher: { "@id": "https://www.fazalali.com/#person" },
               inLanguage: "en",
             },
           ],

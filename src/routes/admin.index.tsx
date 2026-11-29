@@ -20,7 +20,7 @@ function Dashboard() {
       <PageHeader
         eyebrow="Dashboard"
         title={`${greet}, ${me?.name?.split(" ")[0] || "there"}.`}
-        description="Here's what's happening on omeros.hyperrevamp.com."
+        description="Here's what's happening on fazalali.com."
         actions={
           <>
             <Link to="/admin/articles/$id" params={{ id: "new" }} className="inline-flex items-center gap-2 bg-foreground px-4 py-2 text-sm text-background">

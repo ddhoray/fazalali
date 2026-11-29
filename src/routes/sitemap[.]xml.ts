@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { getJournal } from "@/lib/cms.functions";
 
-const BASE_URL = "https://omeros.hyperrevamp.com";
+const BASE_URL = "https://www.fazalali.com";
 
 interface SitemapEntry {
   path: string;

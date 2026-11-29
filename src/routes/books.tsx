@@ -36,9 +36,9 @@ export const Route = createFileRoute("/books")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { property: "og:url", content: "https://omeros.hyperrevamp.com/books" },
+      { property: "og:url", content: "https://www.fazalali.com/books" },
     ],
-    links: [{ rel: "canonical", href: "https://omeros.hyperrevamp.com/books" }],
+    links: [{ rel: "canonical", href: "https://www.fazalali.com/books" }],
   })),
   // The open note lives in the URL so Back from a linked essay reopens it.
   validateSearch: (search: Record<string, unknown>): { book?: number } => {

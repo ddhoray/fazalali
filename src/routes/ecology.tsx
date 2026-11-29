@@ -29,10 +29,10 @@ export const Route = createFileRoute("/ecology")({
         content: "Precaution, stewardship, irreversibility: AI ethics borrowed from conservation.",
       },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "https://omeros.hyperrevamp.com/ecology" },
+      { property: "og:url", content: "https://www.fazalali.com/ecology" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://omeros.hyperrevamp.com/ecology" }],
+    links: [{ rel: "canonical", href: "https://www.fazalali.com/ecology" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -46,10 +46,10 @@ export const Route = createFileRoute("/ecology")({
           author: {
             "@type": "Person",
             name: "Fazal Ibrahim Ali",
-            url: "https://omeros.hyperrevamp.com/about",
+            url: "https://www.fazalali.com/about",
           },
           publisher: { "@type": "Person", name: "Fazal Ibrahim Ali" },
-          mainEntityOfPage: "https://omeros.hyperrevamp.com/ecology",
+          mainEntityOfPage: "https://www.fazalali.com/ecology",
         }),
       },
     ],

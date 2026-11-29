@@ -19,9 +19,9 @@ export const Route = createFileRoute("/contact")({
       },
       { property: "og:title", content: "Write to Him, Fazal Ali" },
       { property: "og:description", content: "Send a note to Fazal Ali." },
-      { property: "og:url", content: "https://omeros.hyperrevamp.com/contact" },
+      { property: "og:url", content: "https://www.fazalali.com/contact" },
     ],
-    links: [{ rel: "canonical", href: "https://omeros.hyperrevamp.com/contact" }],
+    links: [{ rel: "canonical", href: "https://www.fazalali.com/contact" }],
   })),
   component: ContactPage,
 });
