@@ -63,6 +63,71 @@ export const getJournal = createServerFn({ method: "GET" }).handler(async () => 
   return (data ?? []).map((r) => toArticle(r as Row, false));
 });
 
+/**
+ * Full-text journal search. The index (titles, tags, excerpts and article
+ * bodies) is built once per server instance and refreshed every few minutes,
+ * so a query only costs the ranking pass, not a database scan.
+ */
+let searchCache: {
+  at: number;
+  index: Promise<import("./journal-search").SearchIndex>;
+} | null = null;
+const SEARCH_TTL = 5 * 60 * 1000;
+
+async function loadSearchIndex() {
+  const { buildIndex, htmlToText } = await import("./journal-search");
+  const { articles } = await import("@/content/articles");
+  const fallback = () =>
+    buildIndex(
+      articles.map((a) => ({
+        slug: a.slug,
+        title: a.title,
+        excerpt: a.excerpt,
+        topic: a.topic,
+        tags: a.tags,
+        date: a.date,
+        body: a.html ? htmlToText(a.html) : htmlToText(a.body.join("\n\n")),
+      })),
+    );
+  if (!(await cmsActive())) return fallback();
+  const db = await publicDB();
+  const { data, error } = await db
+    .from("cms_articles")
+    .select("slug, title, excerpt, topic, tags, publish_at, body_html")
+    .in("status", ["published", "scheduled"])
+    .lte("publish_at", new Date().toISOString())
+    .order("publish_at", { ascending: false })
+    .limit(2000);
+  if (error) throw error;
+  return buildIndex(
+    (data ?? []).map((r) => ({
+      slug: r.slug,
+      title: r.title,
+      excerpt: r.excerpt,
+      topic: r.topic,
+      tags: r.tags,
+      date: r.publish_at.slice(0, 10),
+      body: htmlToText(r.body_html ?? ""),
+    })),
+  );
+}
+
+export const searchJournal = createServerFn({ method: "GET" })
+  .inputValidator(z.object({ q: z.string().trim().min(1).max(200) }))
+  .handler(async ({ data }) => {
+    const { search } = await import("./journal-search");
+    if (!searchCache || Date.now() - searchCache.at > SEARCH_TTL) {
+      const index = loadSearchIndex();
+      searchCache = { at: Date.now(), index };
+      index.catch(() => {
+        searchCache = null;
+      });
+    }
+    const index = await searchCache.index;
+    const result = search(index, data.q, { snippets: true, limit: 300 });
+    return { q: data.q, ...result };
+  });
+
 export const getJournalEntry = createServerFn({ method: "GET" })
   .inputValidator(z.object({ slug: z.string().max(200) }))
   .handler(async ({ data }) => {
